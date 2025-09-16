@@ -3,6 +3,8 @@
 namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
+use App\Repositories\TaskRepositoryInterface;
+use App\Repositories\FileTaskRepository;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -11,7 +13,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        // Aquí registramos la implementación concreta
+        $this->app->bind(TaskRepositoryInterface::class, FileTaskRepository::class);
     }
 
     /**
